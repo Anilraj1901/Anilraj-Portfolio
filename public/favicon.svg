@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="55%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#0ea5e9" />
+    </linearGradient>
+    <linearGradient id="darkInner" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1326" />
+      <stop offset="100%" stop-color="#050811" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)" />
+  <rect x="3" y="3" width="58" height="58" rx="13.5" fill="url(#darkInner)" />
+  <!-- Letter A -->
+  <path
+    d="M11.5 44L18.3 20H22.8L29.6 44H25L23.6 38.6H17.5L16.1 44H11.5ZM18.4 34.8H22.7L20.55 26.2L18.4 34.8Z"
+    fill="url(#bgGrad)"
+  />
+  <!-- Letter R -->
+  <path
+    d="M33.5 44V20H43.2C47.7 20 50.4 22.4 50.4 26.6C50.4 29.7 48.7 31.8 45.7 32.6L51.4 44H46.4L41.3 33.4H38V44H33.5ZM38 29.6H42.7C44.9 29.6 46 28.5 46 26.6C46 24.7 44.9 23.8 42.7 23.8H38V29.6Z"
+    fill="#F8FAFC"
+  />
+  <circle cx="53.5" cy="11.5" r="3" fill="#10b981" />
+</svg>

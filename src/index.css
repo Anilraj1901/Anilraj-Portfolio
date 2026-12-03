@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='emerald-cyan'] {
+  --accent-primary: #06b6d4;
+  --accent-secondary: #10b981;
+  --accent-tertiary: #38bdf8;
+  --accent-glow: rgba(6, 182, 212, 0.35);
+  --accent-glow-soft: rgba(16, 185, 129, 0.16);
+  --luxury-highlight: rgba(103, 232, 249, 0.22);
+}
+
+[data-theme='royal-indigo'] {
+  --accent-primary: #6366f1;
+  --accent-secondary: #a855f7;
+  --accent-tertiary: #38bdf8;
+  --accent-glow: rgba(99, 102, 241, 0.38);
+  --accent-glow-soft: rgba(168, 85, 247, 0.18);
+  --luxury-highlight: rgba(165, 180, 252, 0.24);
+}
+
+[data-theme='champagne-gold'] {
+  --accent-primary: #f59e0b;
+  --accent-secondary: #eab308;
+  --accent-tertiary: #fb7185;
+  --accent-glow: rgba(245, 158, 11, 0.35);
+  --accent-glow-soft: rgba(234, 179, 8, 0.16);
+  --luxury-highlight: rgba(253, 224, 71, 0.24);
+}
+
+[data-theme='crimson-coral'] {
+  --accent-primary: #f43f5e;
+  --accent-secondary: #fb923c;
+  --accent-tertiary: #ec4899;
+  --accent-glow: rgba(244, 63, 94, 0.35);
+  --accent-glow-soft: rgba(251, 146, 60, 0.16);
+  --luxury-highlight: rgba(253, 164, 175, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: #04060e;
+  color: #f1f5f9;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #04060e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 9999px;
+}
+
+/* Subtle tactile texture without expensive SVG feTurbulence filter or mix-blend-mode */
+.luxury-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
+  opacity: 0.35;
+}
+
+/* Editorial luxury italic flourish */
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Gradient text helper */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-primary) 42%, var(--accent-secondary) 78%, var(--accent-tertiary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated luxury gradient text shimmer */
+.gradient-text-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--accent-primary) 0%,
+    #ffffff 28%,
+    var(--accent-secondary) 55%,
+    var(--accent-tertiary) 80%,
+    var(--accent-primary) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 5.5s linear infinite;
+}
+
+@layer components {
+  /* Accent button gradient with liquid sheen */
+  .btn-accent-gradient {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 12px 32px -8px var(--accent-glow);
+  }
+  .btn-accent-gradient::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+    transform: translateX(-160%) skewX(-20deg);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .btn-accent-gradient:hover::after {
+    transform: translateX(280%) skewX(-20deg);
+  }
+  .btn-accent-gradient:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 16px 40px -6px var(--accent-glow);
+  }
+
+  /* Continuous luxury auto-gleam for flagship CTAs */
+  .btn-luxury-gleam::after {
+    animation: sheen 4.8s ease-in-out infinite;
+  }
+
+  /* Animated rotating luxury conic halo */
+  .luxury-conic-border {
+    position: relative;
+  }
+  .luxury-conic-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 245deg,
+      var(--accent-primary) 305deg,
+      rgba(255, 255, 255, 0.85) 332deg,
+      var(--accent-secondary) 352deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .luxury-conic-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Continuously gliding perimeter light-beam border — GPU optimized */
+  .luxury-moving-border {
+    position: relative;
+    overflow: hidden;
+  }
+  .luxury-moving-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      115deg,
+      transparent 22%,
+      var(--accent-primary) 46%,
+      rgba(255, 255, 255, 0.7) 50%,
+      var(--accent-secondary) 54%,
+      transparent 78%
+    );
+    background-size: 220% 220%;
+    animation: shimmer 7s linear infinite;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.4;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .luxury-moving-border:hover::before {
+    opacity: 0.9;
+  }
+
+  /* Luxury obsidian glass card — GPU-friendly surface without heavy multi-layer blur bottlenecks */
+  .glass-panel {
+    background: linear-gradient(155deg, rgba(16, 23, 42, 0.88) 0%, rgba(7, 10, 22, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+      0 18px 44px -20px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Blurred obsidian glass reserved for floating overlays (Navbar, Modals, Tooltips) */
+  .glass-panel-blur {
+    background: linear-gradient(155deg, rgba(14, 20, 38, 0.82) 0%, rgba(6, 9, 20, 0.92) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      0 22px 50px -22px rgba(0, 0, 0, 0.88);
+  }
+
+  .glass-panel-hover {
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.28s ease;
+    will-change: transform;
+  }
+  .glass-panel-hover:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+      0 24px 55px -18px var(--accent-glow);
+  }
+}
+
+/* Subtle tech grid overlay */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* Luxury radial vignette */
+.bg-luxury-vignette {
+  background: radial-gradient(ellipse 85% 65% at 50% 0%, transparent 40%, rgba(2, 4, 10, 0.78) 100%);
+}
+
+/* Infinite marquee tracks */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 34s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Pulse ring animation for animated icons */
+@keyframes radarPing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-radar-ping {
+  animation: radarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-radar-ping,
+  .animate-spin-slow,
+  .animate-spin-reverse-slow,
+  .animate-float-slow,
+  .gradient-text-shimmer,
+  .luxury-moving-border::before {
+    animation: none !important;
+  }
+  .btn-accent-gradient::after,
+  .btn-luxury-gleam::after {
+    display: none;
+    animation: none !important;
+  }
+}
